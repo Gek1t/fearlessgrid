@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEARLESSGRID — Pro Fearless BO5 Draft &amp; Macro Scouting</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Crect width='32' height='6' fill='%230047FF'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='15' fill='%23FFFFFF'%3EFG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/worlds25.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       METALLIC CHROME BROADCAST TOPBAR (44px) WITH REAL TEAM LOGOS
+       ====================================================================== -->
+  <header class="fg-topbar" role="banner">
+    <div class="fg-brand">
+      <span class="fg-brand-title">FEARLESSGRID</span>
+      <span class="fg-brand-year">26</span>
+    </div>
+
+    <nav class="fg-nav" role="tablist" aria-label="Primary broadcast views">
+      <button type="button" class="fg-tab active" role="tab" aria-selected="true" data-tab="draft" id="tab-btn-draft">
+        DRAFT
+      </button>
+      <button type="button" class="fg-tab" role="tab" aria-selected="false" data-tab="scouting" id="tab-btn-scouting">
+        SCOUTING
+      </button>
+      <button type="button" class="fg-tab" role="tab" aria-selected="false" data-tab="ingestor" id="tab-btn-ingestor">
+        MATCH FEED
+      </button>
+    </nav>
+
+    <div class="fg-topbar-right">
+      <div class="fg-matchup-control" aria-label="Matchup selector">
+        <span class="topbar-crest-slot" id="topbar-blue-crest" aria-hidden="true"></span>
+        <label for="select-blue-team" class="sr-only">Blue Side Team</label>
+        <select id="select-blue-team" class="fg-team-select" title="Blue Side Team"></select>
+        <span class="fg-vs-label">VS</span>
+        <span class="topbar-crest-slot" id="topbar-red-crest" aria-hidden="true"></span>
+        <label for="select-red-team" class="sr-only">Red Side Opponent</label>
+        <select id="select-red-team" class="fg-team-select" title="Red Side Opponent"></select>
+      </div>
+      <div class="fg-live-pill" id="provenance-badge" title="Active telemetry source">
+        <span class="fg-live-dot" aria-hidden="true"></span>
+        <span id="provenance-text">LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="fg-main">
+    <!-- ====================================================================
+         TAB 1 — DRAFT (2-BAR CLEAN HEADER + TRANSPARENT PERCH 5v5 LOWER-THIRD)
+         ==================================================================== -->
+    <section id="view-draft" class="fg-view active worlds-arena-bg" role="tabpanel" aria-labelledby="tab-btn-draft">
+      <!-- Bar 1: Integrated Fearless Lockout Vault + BO5 G1..G5 Switcher (48px, 38x38 Portraits) -->
+      <div class="fearless-top-bar" id="fearless-ribbon">
+        <div class="vault-side vault-side-blue" id="vault-blue-mount"></div>
+        <div class="vault-center-hub">
+          <div class="bo5-games" id="bo5-game-tabs" role="group" aria-label="BO5 Series Games">
+            <button type="button" class="bo5-game-btn active" data-game="1">G1</button>
+            <button type="button" class="bo5-game-btn" data-game="2">G2</button>
+            <button type="button" class="bo5-game-btn" data-game="3">G3</button>
+            <button type="button" class="bo5-game-btn" data-game="4">G4</button>
+            <button type="button" class="bo5-game-btn" data-game="5">G5</button>
+          </div>
+          <span class="sr-only" id="pool-count-meta">G1 · 0</span>
+        </div>
+        <div class="vault-side vault-side-red" id="vault-red-mount"></div>
+      </div>
+
+      <!-- Brushed Platinum Arena Studio Workspace -->
+      <div class="draft-mid-stage">
+        <!-- Bar 2: Single Unified Utility Bar (Mode + Role Icons + Search + Hide Locked + Actions) -->
+        <div class="draft-control-bar">
+          <div class="draft-ctrl-left">
+            <div class="center-mode-tabs" role="tablist" aria-label="Draft stage mode">
+              <button type="button" class="center-mode-btn active" role="tab" aria-selected="true" id="center-tab-pool" data-center-mode="pool">
+                CHAMPION SELECT
+              </button>
+              <button type="button" class="center-mode-btn" role="tab" aria-selected="false" id="center-tab-intel" data-center-mode="intel">
+                COACH INTEL
+                <span class="intel-alert-badge hidden" id="intel-pinch-badge">0</span>
+              </button>
+            </div>
+
+            <span class="ctrl-divider pool-only-ctrl" aria-hidden="true"></span>
+
+            <div class="role-filters pool-only-ctrl" id="role-filter-group" role="group" aria-label="Filter champions by role">
+              <button type="button" class="role-btn active" data-role="ALL">ALL</button>
+              <button type="button" class="role-btn" data-role="TOP">TOP</button>
+              <button type="button" class="role-btn" data-role="JGL">JGL</button>
+              <button type="button" class="role-btn" data-role="MID">MID</button>
+              <button type="button" class="role-btn" data-role="BOT">BOT</button>
+              <button type="button" class="role-btn" data-role="SUP">SUP</button>
+            </div>
+          </div>
+
+          <div class="draft-ctrl-right">
+            <label for="champ-search-input" class="sr-only">Search champion</label>
+            <input type="search" id="champ-search-input" class="pool-search pool-only-ctrl" placeholder="SEARCH CHAMPION" autocomplete="off" />
+            <button type="button" class="lock-toggle-btn pool-only-ctrl" id="btn-toggle-locked">HIDE LOCKED</button>
+            <button type="button" class="btn-w25 btn-w25-black" id="btn-auto-step" title="Apply top coach recommendation">AUTO-STEP</button>
+            <button type="button" class="btn-w25 btn-w25-cobalt" id="btn-load-g3" title="Load Game 3 Hard Fearless state (20 locked)">LOAD G3</button>
+            <button type="button" class="btn-more-dots" id="btn-draft-more" aria-haspopup="menu" aria-expanded="false" aria-controls="draft-more-menu" title="More draft controls">⋯</button>
+
+            <div class="draft-more-popover hidden" id="draft-more-menu" role="menu" aria-label="Secondary draft controls">
+              <button type="button" class="popover-item" role="menuitem" id="btn-swap-sides">SWAP SIDES</button>
+              <button type="button" class="popover-item" role="menuitem" id="btn-undo">UNDO ACTION</button>
+              <button type="button" class="popover-item" role="menuitem" id="btn-redo">REDO ACTION</button>
+              <button type="button" class="popover-item danger" role="menuitem" id="btn-reset-series">RESET SERIES</button>
+              <button type="button" class="popover-item" role="menuitem" id="btn-export-brief-draft">EXPORT BRIEF (.MD)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible 6-Factor Drawer -->
+        <div class="wr-factors-drawer hidden" id="wr-factors-drawer"></div>
+
+        <!-- MODE 1: CHAMPION SELECT (8-Col 82x82 Portraits | Full-Bleed Splash TV Spotlight) -->
+        <div class="center-panel" id="center-panel-pool" role="tabpanel" aria-labelledby="center-tab-pool">
+          <div class="champ-select-split">
+            <div class="picker-col">
+              <div class="champ-grid-scroll">
+                <div class="champ-grid" id="champ-grid-mount"></div>
+              </div>
+            </div>
+
+            <aside class="coach-focal-col" id="coach-focal-mount" aria-label="Coach recommendation"></aside>
+          </div>
+        </div>
+
+        <!-- MODE 2: COACH INTEL -->
+        <div class="center-panel hidden" id="center-panel-intel" role="tabpanel" aria-labelledby="center-tab-intel">
+          <div class="intel-editorial-spread">
+            <div class="intel-col-left">
+              <div>
+                <div class="intel-section-hdr">
+                  <span class="intel-section-title">HOW TO WIN</span>
+                </div>
+                <div class="htw-open-list" id="htw-draft-mount"></div>
+              </div>
+
+              <div class="intel-factors-open">
+                <div class="intel-section-hdr">
+                  <span class="intel-section-title">WIN PROBABILITY FACTORS</span>
+                </div>
+                <div class="intel-factors-list" id="intel-factors-mount"></div>
+              </div>
+            </div>
+
+            <div class="intel-col-right">
+              <div class="frameless-pool-section">
+                <div class="chalk-pool-top">
+                  <span class="chalk-pool-title">ROSTER POOL DEPTH</span>
+                  <div class="exhaustion-tabs">
+                    <button type="button" class="exhaust-tab blue" data-side="blue" id="exhaust-tab-blue">BLUE</button>
+                    <button type="button" class="exhaust-tab active red" data-side="red" id="exhaust-tab-red">RED</button>
+                  </div>
+                  <span class="chalk-pinch-meta" id="pinch-alert-meta">STABLE</span>
+                </div>
+
+                <table class="exhaust-table" aria-label="Player champion pool exhaustion">
+                  <thead>
+                    <tr>
+                      <th>ROLE</th>
+                      <th>PLAYER</th>
+                      <th>OPEN COMFORT</th>
+                      <th>POOL</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exhaust-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="comp-integrity-strip">
+                <div class="comp-hdr-row">
+                  <span class="comp-hdr-title">COMP INTEGRITY</span>
+                  <span class="comp-hdr-sub" id="flex-count-meta">FLEX B 0 / R 0</span>
+                </div>
+                <div id="comp-profile-mount"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom S16 Worlds 2026 Finals 5v5 Broadcast Lower-Third (296px, 1:1 GEN vs BLG!) -->
+      <div class="bottom-bp-stage" id="bottom-bp-stage" aria-label="5v5 vertical broadcast draft stage">
+        <div class="bp-perch-bar">
+          <div class="bp-bans-group blue">
+            <div class="ban-tray-header" id="blue-ban-tray-label">BLUE</div>
+            <div class="bans-slots" id="blue-bans-mount"></div>
+          </div>
+
+          <div class="bp-bans-group red">
+            <div class="ban-tray-header" id="red-ban-tray-label">RED</div>
+            <div class="bans-slots" id="red-bans-mount"></div>
+          </div>
+        </div>
+
+        <div class="bp-top-progress" role="meter" aria-label="Blue vs Red predicted win probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="51.5" id="wr-bar-meter">
+          <div class="wr-bar-blue" id="wr-bar-blue" style="width: 51.5%"></div>
+          <div class="wr-bar-red" id="wr-bar-red"></div>
+          <div class="wr-bar-midline" title="50% Parity"></div>
+        </div>
+
+        <div class="bp-vertical-grid">
+          <div class="bp-picks-side blue" id="blue-picks-mount"></div>
+
+          <!-- S16 Pure #000000 Solid Center Matchup Block -->
+          <div class="bp-center-monument" id="winrate-strip">
+            <div class="s16-center-kicker">
+              <span class="monument-game-tag" id="monument-game-title">GAME 1</span>
+              <span class="s16-kicker-sep" aria-hidden="true">·</span>
+              <span class="turn-banner turn-blue" id="turn-banner">
+                <span id="turn-banner-action">BLUE BAN 1</span>
+              </span>
+            </div>
+
+            <div class="s16-center-sides">
+              <div class="s16-side-meta blue">
+                <div class="side-bo5-pips" id="blue-bo5-pips" aria-hidden="true"></div>
+                <span class="s16-side-lbl">BLUE SIDE</span>
+              </div>
+              <span class="s16-turn-arrow" id="s16-turn-arrow" aria-hidden="true">◀</span>
+              <div class="s16-side-meta red">
+                <div class="side-bo5-pips" id="red-bo5-pips" aria-hidden="true"></div>
+                <span class="s16-side-lbl">RED SIDE</span>
+              </div>
+            </div>
+
+            <div class="s16-center-logos">
+              <div class="monument-crest-box" id="center-blue-crest"></div>
+              <svg class="s16-fg-emblem" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path d="M12 2L20 6V13.5C20 17.8 16.5 21 12 22.5C7.5 21 4 17.8 4 13.5V6L12 2Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9 8.5H15.5M9 8.5V16M9 12.2H14" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <div class="monument-crest-box" id="center-red-crest"></div>
+            </div>
+
+            <div class="s16-center-codes">
+              <span class="s16-team-code" id="wr-blue-name">BLUE</span>
+              <span class="s16-team-code" id="wr-red-name">RED</span>
+            </div>
+
+            <div class="s16-center-footer">
+              <span class="s16-wr-readout">
+                <span class="s16-wr-pct blue" id="wr-blue-pct">51.5%</span>
+                <span class="s16-wr-dot" aria-hidden="true">·</span>
+                <span class="s16-wr-pct red" id="wr-red-pct">48.5%</span>
+              </span>
+              <button type="button" class="s16-factors-btn" id="btn-toggle-factors" aria-expanded="false">FACTORS</button>
+              <span class="sr-only" id="wr-delta-tag">PRE-DRAFT</span>
+            </div>
+          </div>
+
+          <div class="bp-picks-side red" id="red-picks-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2 — SCOUTING (CINEMATIC SPLASH MASTHEAD + REAL 72x72 TEAM LOGO)
+         ==================================================================== -->
+    <section id="view-scouting" class="fg-view worlds-arena-bg" role="tabpanel" aria-labelledby="tab-btn-scouting">
+      <div class="scout-hero-banner">
+        <div class="scout-hero-left">
+          <img class="scout-hero-splash" id="scout-hero-splash" alt="" loading="eager" />
+          <div class="scout-hero-scrim" aria-hidden="true"></div>
+          <div class="scout-hero-accent-line worlds-moire-cobalt" aria-hidden="true"></div>
+          <div class="scout-hero-crest" id="scout-team-crest"></div>
+          <div class="scout-hero-text">
+            <span class="scout-kicker" id="scout-kicker">OPPONENT DOSSIER</span>
+            <h1 class="scout-team-name" id="scout-team-name">LOADING</h1>
+            <div class="scout-hero-bottom">
+              <span class="scout-team-meta" id="scout-team-meta">—</span>
+              <div class="scout-hero-actions">
+                <button type="button" class="btn-w25 btn-w25-white" id="btn-export-brief-scout">EXPORT BRIEF</button>
+                <button type="button" class="btn-w25 btn-w25-black" id="btn-preview-brief">PRINT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scout-hero-kpis">
+          <div class="scout-kpi-col">
+            <span class="scout-kpi-label">WINRATE</span>
+            <span class="scout-kpi-val" id="kpi-overall-wr">--%</span>
+            <span class="scout-kpi-sub" id="kpi-games-count">0 GAMES</span>
+          </div>
+          <div class="scout-kpi-col">
+            <span class="scout-kpi-label">BLUE SIDE</span>
+            <span class="scout-kpi-val blue" id="kpi-blue-wr">--%</span>
+            <span class="scout-kpi-sub" id="kpi-blue-record">0W - 0L</span>
+          </div>
+          <div class="scout-kpi-col">
+            <span class="scout-kpi-label">RED SIDE</span>
+            <span class="scout-kpi-val red" id="kpi-red-wr">--%</span>
+            <span class="scout-kpi-sub" id="kpi-red-record">0W - 0L</span>
+          </div>
+          <div class="scout-kpi-col">
+            <span class="scout-kpi-label">FIRST BLOOD</span>
+            <span class="scout-kpi-val" id="kpi-fb-rate">--%</span>
+            <span class="scout-kpi-sub" id="kpi-avg-dur">--:-- AVG</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scout-editorial-body">
+        <div class="scout-rift-col scouting-scroll">
+          <div class="scout-col-hdr">
+            <span class="scout-section-title">RIFT TELEMETRY</span>
+            <div class="rift-layer-controls" id="rift-layer-controls">
+              <button type="button" class="rift-layer-btn active" data-layer="all">ALL</button>
+              <button type="button" class="rift-layer-btn" data-layer="objectives">OBJECTIVES</button>
+              <button type="button" class="rift-layer-btn" data-layer="kills">HEAT</button>
+            </div>
+          </div>
+
+          <div class="rift-radar-stage">
+            <div class="rift-svg-mount" id="rift-svg-mount"></div>
+            <div class="rift-readout-bar" id="rift-readout-bar">
+              <span>SUMMONER'S RIFT</span>
+              <span>0 – 14 MIN</span>
+            </div>
+          </div>
+
+          <div class="obj-bars" id="objective-bars-mount"></div>
+        </div>
+
+        <div class="scout-right-col">
+          <div class="scout-ed-tabs" id="scout-editorial-tabs" role="tablist" aria-label="Scouting sections">
+            <button type="button" class="scout-ed-tab active" role="tab" aria-selected="true" data-scout-panel="shift" id="scout-tab-shift">
+              FEARLESS SHIFT
+            </button>
+            <button type="button" class="scout-ed-tab" role="tab" aria-selected="false" data-scout-panel="tendencies" id="scout-tab-tendencies">
+              CHAMPION TENDENCIES
+            </button>
+            <button type="button" class="scout-ed-tab" role="tab" aria-selected="false" data-scout-panel="playbook" id="scout-tab-playbook">
+              COUNTER-PLAYBOOK
+            </button>
+          </div>
+
+          <div class="scout-panel scouting-scroll" id="scout-panel-shift" role="tabpanel" aria-labelledby="scout-tab-shift">
+            <div id="fearless-shift-mount"></div>
+            <div id="scout-shift-htw-mount"></div>
+          </div>
+
+          <div class="scout-panel scouting-scroll hidden" id="scout-panel-tendencies" role="tabpanel" aria-labelledby="scout-tab-tendencies">
+            <div class="subtab-bar" id="tendencies-subtabs">
+              <button type="button" class="subtab-btn active" data-tendency="picks">TOP PICKS</button>
+              <button type="button" class="subtab-btn" data-tendency="phase1">PHASE-1</button>
+              <button type="button" class="subtab-btn" data-tendency="bans_against">BANS AGAINST</button>
+              <button type="button" class="subtab-btn" data-tendency="bans_by">BANS ISSUED</button>
+            </div>
+            <div class="chalk-rankings-sheet">
+              <table class="rankings-table" aria-label="Champion tendencies">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>CHAMPION</th>
+                    <th>ROLE</th>
+                    <th class="num-col">GAMES</th>
+                    <th>RATE</th>
+                    <th class="num-col">WINRATE</th>
+                  </tr>
+                </thead>
+                <tbody id="tendencies-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="scout-panel scouting-scroll hidden" id="scout-panel-playbook" role="tabpanel" aria-labelledby="scout-tab-playbook">
+            <div class="htw-open-list" id="htw-scouting-mount"></div>
+            <div class="chalk-rankings-sheet">
+              <table class="rankings-table" aria-label="Roster champion pool depth">
+                <thead>
+                  <tr>
+                    <th>ROLE</th>
+                    <th>PLAYER</th>
+                    <th>SIGNATURE CHAMPIONS</th>
+                    <th class="num-col">POOL</th>
+                  </tr>
+                </thead>
+                <tbody id="scout-roster-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3 — MATCH FEED (ARENA BROADCAST HORIZONTAL TIMELINE)
+         ==================================================================== -->
+    <section id="view-ingestor" class="fg-view worlds-arena-bg" role="tabpanel" aria-labelledby="tab-btn-ingestor">
+      <div class="feed-masthead">
+        <div class="feed-masthead-brand">
+          <h1 class="feed-masthead-title">MATCH FEED</h1>
+        </div>
+
+        <div class="inline-drop-strip" id="grid-drop-zone" tabindex="0" role="region" aria-label="GRID series file upload">
+          <div class="inline-drop-prompt">
+            <span class="inline-drop-lead">DROP FILE HERE</span>
+            <span class="inline-drop-hint">.JSONL.ZST · .JSONL · .JSON</span>
+          </div>
+          <input type="file" id="grid-file-input" class="sr-only" accept=".zst,.jsonl,.json" />
+          <div class="inline-drop-actions">
+            <button type="button" class="btn-w25 btn-w25-cobalt" id="btn-pick-grid-file">SELECT FILE</button>
+            <button type="button" class="btn-w25 btn-w25-black" id="btn-load-sample-ingest">LOAD SAMPLE SERIES</button>
+          </div>
+        </div>
+
+        <div class="feed-masthead-compliance">
+          <div class="masthead-runtime" id="compliance-runtime-note">LIVE ENGINE</div>
+        </div>
+      </div>
+      <div class="feed-masthead-accent worlds-moire-cobalt" aria-hidden="true"></div>
+
+      <div class="feed-timeline-body feed-scroll">
+        <div class="feed-series-header">
+          <span class="feed-series-match" id="ingestor-series-title">MATCH TIMELINE</span>
+          <span class="feed-series-stats" id="ingestor-series-meta">READY FOR FEED</span>
+        </div>
+        <div class="feed-cards-stack" id="ingestor-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pre-Match Brief Print / Preview Modal -->
+  <div class="modal-backdrop hidden" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-hdr">
+        <span id="brief-modal-title">PRE-MATCH TACTICAL BRIEF</span>
+        <button type="button" class="btn-w25 btn-w25-black" id="btn-close-modal">CLOSE</button>
+      </div>
+      <pre class="modal-body" id="brief-modal-content"></pre>
+      <div class="modal-ftr">
+        <button type="button" class="btn-w25 btn-w25-outline" id="btn-copy-brief">COPY BRIEF</button>
+        <button type="button" class="btn-w25 btn-w25-black" id="btn-print-brief">PRINT</button>
+        <button type="button" class="btn-w25 btn-w25-cobalt" id="btn-download-brief-modal">DOWNLOAD .MD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Colophon Footer (24px) -->
+  <footer class="fg-footer" role="contentinfo">
+    <div class="fg-footer-brand">FEARLESSGRID</div>
+    <div class="fg-footer-legal" id="footer-license-notice">Match data is provided by GRID. FearlessGrid isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="fg-toast hidden" id="fg-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

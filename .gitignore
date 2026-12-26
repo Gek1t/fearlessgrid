@@ -1,0 +1,31 @@
+# Sky's The Limit 2026 hackathon GRID data: proprietary, NEVER commit!
+stl-hackathon-2026-grid-starter/
+_external_grid_data/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+local_cache/
+scouting_bundle.json
+series.csv
+meta/
+lol/
+val/
+val-ability-supplements/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# OS & Editor (keep .idea/runConfigurations/ tracked for PyCharm reproducibility!)
+.DS_Store
+Thumbs.db
+.idea/*
+!.idea/runConfigurations/
+!.idea/runConfigurations/*.xml
